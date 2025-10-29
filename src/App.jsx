@@ -1,35 +1,30 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import ProductList from "./Pages/ProductList.jsx";
+import ProductDetails from "./Pages/ProductDetails.jsx";
+import Carts from "./Pages/Carts.jsx";
+import CartDetails from "./Pages/CartDetails.jsx";
+import "./index.css";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+export default function App() {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <BrowserRouter>
+      <header className="nav">
+        <a href="/" className="brand">ShopFront</a>
+        <nav className="nav-links">
+          <a href="/">Produits</a>
++         <a href="/carts">Paniers</a>
+        </nav>
+      </header>
 
-export default App
+      <main className="content">
+        <Routes>
+          <Route path="/" element={<ProductList />} />
+          <Route path="/product/:id" element={<ProductDetails />} />
++         <Route path="/carts" element={<Carts />} />
++         <Route path="/carts/:id" element={<CartDetails />} />
+          <Route path="*" element={<p className="page">404 – Page introuvable</p>} />
+        </Routes>
+      </main>
+    </BrowserRouter>
+  );
+}
